@@ -3,61 +3,46 @@ const $=(selector,root=document)=>root.querySelector(selector);
 const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
 const language=$('#language');
 function lang(){return document.documentElement.lang}
-function setLang(value){
-  document.documentElement.lang=value;
-  document.title=(value==='ja'?['中野 覚矢 | Observational Astrophysicist','研究紹介 | 中野 覚矢','論文・公開データ | 中野 覚矢']:['Satoya Nakano — Observational Astrophysics','Research · Satoya Nakano','Publications & Data · Satoya Nakano'])[document.body.classList.contains('home')?0:document.body.classList.contains('research')?1:2];
-  for(const [selector,en,ja] of [['[data-figure="massive"]','Enlarge the map of massive star candidates','大質量星候補の図を拡大'],['[data-figure="cepheids"]','Enlarge Cepheid map','セファイドの図を拡大'],['.menu-toggle','Menu','メニュー'],['.copier','Copy email','メールアドレスをコピー'],['.thumbs','Magellanic Clouds','大小マゼラン銀河の画像を切り替え'],['[data-close]','Close','閉じる'],['nav','Navigation','主なページ']]){
-    $$(selector).forEach(el=>el.setAttribute('aria-label',value==='ja'?ja:en));
+// The language link is usable without JavaScript. Keep the current section when possible.
+const counterpart=language.href;
+let movedFromAnchor=false;
+function noteScrollIntent(){movedFromAnchor=true}
+window.addEventListener('wheel',noteScrollIntent,{passive:true});
+window.addEventListener('touchmove',noteScrollIntent,{passive:true});
+window.addEventListener('keydown',e=>{
+  if(['ArrowDown','ArrowUp','Home','End','PageDown','PageUp',' '].includes(e.key))noteScrollIntent();
+});
+function updateLanguageLink(followViewport=false){
+  const target=new URL(counterpart);
+  const currentUrl=new URL(location.href);
+  currentUrl.searchParams.delete('v');
+  currentUrl.searchParams.delete('lang');
+  target.search=currentUrl.search;
+  let anchor=location.hash.slice(1);
+  if(followViewport && (!anchor||movedFromAnchor)){
+    anchor='';
+    const line=Math.min(185,innerHeight*.34);
+    const sections=$$('main :is(article,section,aside,figure,div.home-focus)[id]');
+    const visible=sections.filter(el=>{
+      const box=el.getBoundingClientRect();
+      return box.top<=line&&box.bottom>line;
+    }).pop();
+    const atBottom=scrollY+innerHeight>=document.documentElement.scrollHeight-4;
+    if(visible)anchor=visible.id;
+    else if(atBottom && $('#about'))anchor='about';
+    else if(atBottom && $('#data'))anchor='data';
   }
-  syncCloudLabels();
-  const imgLabels=[['.bio-portrait','中野 覚矢'],['.issue img','『天文月報』2025年12月号の表紙。左下に大質量星候補の固有運動図を掲載（PDF）'],['[data-figure="massive"] img','小マゼラン銀河の大質量星候補の動き。東側で南東、西側で北西に向かう矢印が目立つ。'],['[data-figure="cepheids"] img','小マゼラン銀河のセファイドの動き。手前の星は緑、奥の星は赤紫の矢印で表示。'],['.mw-figure .mw-frame','天の川銀河の全景から太陽周辺に拡大し、大質量星候補が集中する2つの領域と星の運動を表示。'],['img[src$="ngc6357-winter.webp"]','X線、可視光、赤外線で見たロブスター星雲（NGC 6357）']];
-  for(const [selector,jp] of imgLabels){
-    document.querySelectorAll(selector).forEach(im=>{if(!im.alt)return;im.dataset.orig??=im.alt;im.alt=value==='ja'?jp:im.dataset.orig});
-  }
-  const video=$('#video iframe');
-  if(video){
-    const src=value==='ja'?video.dataset.srcJa:video.dataset.srcEn;
-    video.title=value==='ja'?'小マゼラン銀河の大質量星の研究を紹介する動画（中野覚矢、2025年のApJS論文）':'Exploring Galactic Disruption Processes through Stellar Motion';
-    if(video.getAttribute('src')!==src)video.src=src;
-  }
-  language.setAttribute('aria-label',value==='ja'?'Switch to English':'日本語に切り替え');
-  $$('.copy-state').forEach(el=>el.textContent='');
-  $$('a[href*=".html"]').forEach(el=>{
-    const url=new URL(el.href);
-    if(url.origin!==location.origin||!['index.html','research.html','publications.html'].includes(url.pathname.split('/').pop()))return;
-    url.searchParams.set('lang',value);
-    url.searchParams.set('v','24');
-    el.href=url.href;
-  });
+  if(document.getElementById(anchor)?.closest('.jp-only'))anchor='proceedings';
+  target.hash=anchor;
+  language.href=target.href;
 }
-setLang(lang());
-function japaneseSectionTarget(){
-  return document.getElementById(location.hash.slice(1))?.closest('.reading-list.jp-only');
-}
-if(lang()==='en'&&japaneseSectionTarget()&&location.protocol!=='file:'){
-  history.replaceState(null,'','#proceedings');
-  $('#proceedings').scrollIntoView({block:'start',behavior:'instant'});
-}
-language.addEventListener('click',()=>{
-  const focusEntry=[...document.querySelectorAll('.reading-list, .citation-entry[id], .catalogs, .catalog, .story[id], .story-text > p, .press[id], .review[id], .follow-up[id], .bio[id]')].filter(el=>{const b=el.getBoundingClientRect();return b.top<=Math.min(180,innerHeight*.36)&&b.bottom>Math.min(180,innerHeight*.36)}).pop();
-  const offset=focusEntry?.getBoundingClientRect().top;
-  const video=$('#video iframe');
-  const frame=video?.getBoundingClientRect();
-  const keepBio=location.hash==='#about'&&bio&&bio.getBoundingClientRect().top<innerHeight/2&&bio.getBoundingClientRect().bottom>innerHeight/2;
-  const inView=frame&&frame.top<innerHeight*.85&&frame.bottom>innerHeight*.28;
-  setLang(lang()==='ja'?'en':'ja');
-  const leftJapaneseList=lang()==='en'&&focusEntry?.closest('.reading-list.jp-only');
-  if(leftJapaneseList)$('#proceedings').scrollIntoView({block:'start',behavior:'instant'});
-  else if(focusEntry)window.scrollBy({top:focusEntry.getBoundingClientRect().top-offset,behavior:'instant'});
-  if(keepBio)bio.scrollIntoView({block:'start',behavior:'instant'});
-  if(inView)video.closest('figure').scrollIntoView({block:'start',behavior:'instant'});
-  try{localStorage.setItem('sn-lang',lang())}catch(e){}
-  if(location.protocol!=='file:'){
-    const address=new URL(location.href);
-    address.searchParams.set('lang',lang());
-    if(leftJapaneseList||(lang()==='en'&&japaneseSectionTarget()))address.hash='proceedings';
-    history.replaceState(null,'',address.href);
-  }
+updateLanguageLink();
+language.addEventListener('click',()=>updateLanguageLink(true));
+window.addEventListener('hashchange',()=>{
+  movedFromAnchor=false;
+  updateLanguageLink();
+  if(lang()==='en' && location.pathname.endsWith('/publications.html') &&
+     /^#(?:summer-school|school-202[124])$/.test(location.hash))location.replace(language.href);
 });
 const menu=$('.menu-toggle'),nav=$('nav');
 function collapse(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}
@@ -128,11 +113,12 @@ function syncCloudLabels(){
     btn.title=btn.dataset[lang()];
     btn.setAttribute('aria-label',btn.title);
   });
-  for (const t of ['ja','en']) $('.object-name [lang='+t+']').textContent=active.dataset[t];
+  $('.object-name span').textContent=active.dataset[lang()];
   const expand=$('[data-openimage]');
   expand.title=lang()==='ja'?active.title+'の画像を拡大':'Enlarge the '+active.title;
   expand.setAttribute('aria-label',expand.title);
 }
+syncCloudLabels();
 let current=0;
 function show(k){
   current=k;
@@ -145,6 +131,7 @@ function show(k){
     if(k===1)address.searchParams.set('cloud','lmc');
     else address.searchParams.delete('cloud');
     history.replaceState(null,'',address.href);
+    updateLanguageLink();
   }
 }
 if($('.sky.lmc')&&new URLSearchParams(location.search).get('cloud')==='lmc')show(1);

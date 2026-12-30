@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"/><script>(()=>{
+ const url=new URL(location.href);
+ const pref=url.searchParams.get('lang');
+ const school=url.pathname.endsWith('/publications.html')&&/^#(?:summer-school|school-202[124])$/.test(url.hash);
+ if(pref!=='en'&&pref!=='ja'&&!school)return;
+ const ja=document.documentElement.lang==='ja';
+ const target=school?true:pref==='ja';
+ const name=url.pathname.split('/').pop()||'index.html';
+ if(ja!==target)url.pathname=new URL((target?'ja/':'../')+(name==='index.html'?'':name),url).pathname;
+ url.searchParams.delete('lang');
+ url.searchParams.delete('v');
+ if(location.protocol!=='file:'&&url.href!==location.href){
+   if(ja!==target)location.replace(url.href);
+   else history.replaceState(null,'',url.href);
+ }
+})();</script><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#070912" name="theme-color"/><title>論文・公開データ | 中野 覚矢</title><meta content="中野覚矢の査読付き論文、プレプリント、博士論文、『天文月報』の解説記事を掲載しています。小マゼラン銀河の大質量星候補と古典的セファイドのカタログ、論文の図をダウンロードできます。" name="description"/><meta content="論文・公開データ | 中野 覚矢" property="og:title"/><meta content="中野覚矢の査読付き論文、プレプリント、博士論文、『天文月報』の解説記事を掲載しています。小マゼラン銀河の大質量星候補と古典的セファイドのカタログ、論文の図をダウンロードできます。" property="og:description"/><meta content="website" property="og:type"/><link as="font" crossorigin="" href="../assets/fonts/roboto-latin.woff2" rel="preload" type="font/woff2"/><link href="../styles.css?v=24" rel="stylesheet"/><script defer="" src="../site.js?v=25"></script>
+<link href="https://nasatoya.github.io/ja/publications.html" rel="canonical"/><meta content="https://nasatoya.github.io/ja/publications.html" property="og:url"/>
+<link href="https://nasatoya.github.io/publications.html" hreflang="en" rel="alternate"/>
+<link href="https://nasatoya.github.io/ja/publications.html" hreflang="ja" rel="alternate"/>
+<link href="https://nasatoya.github.io/publications.html" hreflang="x-default" rel="alternate"/><meta content="ja_JP" property="og:locale"/><meta content="en_US" property="og:locale:alternate"/><meta content="Satoya Nakano" property="og:site_name"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://nasatoya.github.io/ja/publications.html#webpage",
+      "url": "https://nasatoya.github.io/ja/publications.html",
+      "name": "論文・公開データ | 中野 覚矢",
+      "description": "中野覚矢の査読付き論文、プレプリント、博士論文、『天文月報』の解説記事を掲載しています。小マゼラン銀河の大質量星候補と古典的セファイドのカタログ、論文の図をダウンロードできます。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://nasatoya.github.io/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://nasatoya.github.io/#person",
+        "name": "中野 覚矢",
+        "url": "https://nasatoya.github.io/"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="bibliography"><a class="skip" href="#main"><span lang="ja">本文へ</span></a><header><div class="frame band"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i></span><span>Satoya Nakano</span></a><nav aria-label="主なページ" id="navigation"><a href="./"><span lang="ja">ホーム</span></a><a href="research.html"><span lang="ja">研究紹介</span></a><a aria-current="page" href="#journal"><span lang="ja">論文一覧</span></a><a href="#data"><span lang="ja">公開データ</span></a><a href="./#about"><span lang="ja">プロフィール</span></a></nav>
+<div class="utilities"><a aria-label="Switch to English" href="../publications.html" hreflang="en" id="language" lang="en"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4" ry="10"></ellipse><path d="M2 12h20"></path></svg><span>EN</span></a><a aria-label="日本語CV（PDF・2ページ）" class="topcv cv-ja" href="../assets/satoya-nakano-cv-ja.pdf?v=21" hreflang="ja" rel="noopener noreferrer" target="_blank" title="日本語CV（PDF・2ページ）"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7M9 17h5"></path></svg>CV</a><button aria-controls="navigation" aria-expanded="false" aria-label="メニュー" class="menu-toggle" type="button"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"></path></svg><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"></path></svg></button></div>
+</div>
+</header>
+<main id="main"><section class="subhero"><div class="banner-scene">
+<img alt="" class="banner-stars" fetchpriority="high" height="1200" src="../assets/webb-tarantula.jpg" width="1920"/>
+<div class="frame page-title"><p class="kicker">Satoya Nakano</p>
+<h1><span lang="ja">論文・公開データ</span></h1></div>
+<div class="frame photo-byline"><a class="field-name" href="https://esawebb.org/images/weic2212a/" rel="noopener noreferrer" target="_blank"><span lang="ja">タランチュラ星雲 · 大マゼラン銀河</span></a><small class="credit"><a href="https://esawebb.org/images/weic2212a/" rel="noopener noreferrer" target="_blank">NASA, ESA, CSA, and STScI</a> · <a class="license" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a> · <span lang="ja">トリミング</span></small></div>
+</div>
+<div class="frame section-index"><div class="jumps"><a href="#journal"><span lang="ja">査読付き論文</span></a><a href="#accepted"><span lang="ja">掲載決定</span></a><a href="#preprints"><span lang="ja">プレプリント</span></a><a href="#herald"><span lang="ja">天文月報</span></a><a href="#thesis"><span lang="ja">博士論文</span></a><a href="#proceedings"><span lang="ja">国際会議録</span></a><a class="jp-only" href="#summer-school" lang="ja">夏の学校</a><a href="#data"><span lang="ja">公開データ</span></a></div></div>
+</section>
+<section class="frame reading-list" id="journal"><h2><span lang="ja">査読付き論文</span></h2>
+<div class="journal-pair">
+<article class="citation-entry" id="cepheids-paper"><div class="year">ApJL · 985, L5<span>2025</span></div>
+<div class="entry-details"><h3 class="paper-title"><a class="" href="https://doi.org/10.3847/2041-8213/adce0b" rel="noopener noreferrer" target="_blank"><span class="jp-only paper-summary"><span class="phrase">小マゼラン銀河</span>の<span class="phrase">古典的セファイド</span>に見られる2方向の<span class="phrase">膨張運動</span></span><span class="original-title" lang="en-US">Dual Directional Expansion of Classical Cepheids in the Small Magellanic Cloud Revealed by Gaia Data Release 3</span></a></h3>
+<p class="authors"><b>Nakano, S.</b>, &amp; Tachihara, K.</p>
+<p class="venue">The Astrophysical Journal Letters · 985, L5</p>
+<div class="ink-links"><a class="textlink paper-pdf" href="https://iopscience.iop.org/article/10.3847/2041-8213/adce0b/pdf" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v5h5M8.5 12h7M8.5 16h5"></path></svg><span lang="ja">本文PDF</span></a><a class="textlink" href="https://doi.org/10.3847/2041-8213/adce0b" rel="noopener noreferrer" target="_blank"><span lang="ja">掲載誌 · DOI</span></a><a class="textlink" href="https://arxiv.org/abs/2503.22866" rel="noopener noreferrer" target="_blank">arXiv</a><a class="textlink" href="#cepheids"><span lang="ja">セファイドのデータ</span></a></div>
+<div class="entry-media"><a class="textlink" href="research.html#cepheids"><span lang="ja">研究紹介</span></a><a class="textlink" href="https://www.nagoya-u.ac.jp/researchinfo/result/2025/05/post-824.html" rel="noopener noreferrer" target="_blank"><span lang="ja">名古屋大学のプレスリリース</span></a><a class="textlink" href="https://www.astroarts.co.jp/article/hl/a/14029_smc" rel="noopener noreferrer" target="_blank"><span lang="ja">アストロアーツ</span></a><a class="textlink" href="research.html#cepheid-coverage"><span lang="ja">その他の報道</span></a></div>
+</div>
+</article>
+<article class="citation-entry" id="massive-stars-paper"><div class="year">ApJS · 277, 62<span>2025</span></div>
+<div class="entry-details"><h3 class="paper-title"><a class="" href="https://doi.org/10.3847/1538-4365/adb8de" rel="noopener noreferrer" target="_blank"><span class="jp-only paper-summary"><span class="phrase">大質量星</span>の運動が示す<span class="phrase">大小マゼラン銀河</span>の<span class="phrase">相互作用</span></span><span class="original-title" lang="en-US">Evidence of Galactic Interaction in the Small Magellanic Cloud Probed by Gaia-selected Massive Star Candidates</span></a></h3>
+<p class="authors"><b>Nakano, S.</b>, Tachihara, K., &amp; Tamashiro, M.</p>
+<p class="venue">The Astrophysical Journal Supplement Series · 277, 62</p>
+<div class="ink-links"><a class="textlink paper-pdf" href="https://iopscience.iop.org/article/10.3847/1538-4365/adb8de/pdf" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v5h5M8.5 12h7M8.5 16h5"></path></svg><span lang="ja">本文PDF</span></a><a class="textlink" href="https://doi.org/10.3847/1538-4365/adb8de" rel="noopener noreferrer" target="_blank"><span lang="ja">掲載誌 · DOI</span></a><a class="textlink" href="https://arxiv.org/abs/2502.12251" rel="noopener noreferrer" target="_blank">arXiv</a><a class="textlink" href="#massive"><span lang="ja">大質量星候補のデータ</span></a><a class="textlink" href="https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/277/62" rel="noopener noreferrer" target="_blank">VizieR</a></div>
+<div class="entry-media"><a class="textlink" href="research.html#massive-stars"><span lang="ja">研究紹介</span></a><a class="textlink" href="research.html#video"><span lang="ja">ApJS論文の紹介動画</span></a><a class="textlink" href="https://www.nagoya-u.ac.jp/researchinfo/result/2025/04/post-807.html" rel="noopener noreferrer" target="_blank"><span lang="ja">名古屋大学のプレスリリース</span></a><a class="textlink" href="https://www.astroarts.co.jp/article/hl/a/13988_smc" rel="noopener noreferrer" target="_blank"><span lang="ja">アストロアーツ</span></a><a class="textlink" href="research.html#massive-coverage"><span lang="ja">その他の報道</span></a></div>
+</div>
+</article>
+</div>
+</section>
+<section class="frame reading-list" id="accepted"><h2><span lang="ja">掲載決定</span></h2>
+<article class="citation-entry"><div class="year">2026</div>
+<div class="entry-details"><h3 class="paper-title"><a class="" href="https://arxiv.org/abs/2610.41921" rel="noopener noreferrer" target="_blank"><span class="jp-only paper-summary">星団の運動と分子ガスから探る<span class="phrase">NGC 6357</span>の<span class="phrase">星形成</span></span><span class="original-title" lang="en-US">Stellar Kinematics and Molecular Gas toward NGC 6357: An Overlooked Earlier Stellar Generation</span></a></h3>
+<p class="authors">GOH, T. W., <b>Nakano, S.</b>, Tachihara, K., &amp; Ohba, T.</p>
+<p class="venue">The Astronomical Journal · <span lang="ja">2026年12月に掲載決定</span></p>
+<div class="ink-links"><a class="textlink paper-pdf" href="https://arxiv.org/pdf/2610.41921" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v5h5M8.5 12h7M8.5 16h5"></path></svg><span lang="ja">arXiv版PDF</span></a><a class="textlink" href="https://arxiv.org/abs/2610.41921" rel="noopener noreferrer" target="_blank">arXiv:2610.41921</a><a class="textlink" href="research.html#ngc6357"><span lang="ja">研究紹介</span></a></div>
+</div>
+</article>
+</section>
+<section class="frame reading-list" id="preprints"><h2><span lang="ja">プレプリント</span></h2><p class="about-preprints"><span lang="ja">学術誌への掲載に先立って公開した論文です。査読を経て内容が変わることがあります。</span></p>
+<article class="citation-entry"><div class="year">2026</div>
+<div class="entry-details"><h3 class="paper-title"><a class="" href="https://arxiv.org/abs/2612.08584" rel="noopener noreferrer" target="_blank"><span class="jp-only paper-summary"><span class="phrase">小マゼラン銀河</span>の手前と奥で異なる<span class="phrase">セファイド</span>の<span class="phrase">膨張運動</span></span><span class="original-title" lang="en-US">Depth-dependent Anisotropic Stellar Stretching in the Small Magellanic Cloud Revealed by Gaia DR4</span></a></h3>
+<p class="authors"><b>Nakano, S.</b></p>
+<p class="venue"><span lang="ja">プレプリント · 2026年12月</span></p>
+<div class="ink-links"><a class="textlink paper-pdf" href="https://arxiv.org/pdf/2612.08584" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v5h5M8.5 12h7M8.5 16h5"></path></svg><span lang="ja">arXiv版PDF</span></a><a class="textlink" href="https://arxiv.org/abs/2612.08584" rel="noopener noreferrer" target="_blank">arXiv:2612.08584</a><a class="textlink" href="research.html#depth"><span lang="ja">研究紹介</span></a></div>
+</div>
+</article>
+<article class="citation-entry"><div class="year">2026</div>
+<div class="entry-details"><h3 class="paper-title"><a class="" href="https://arxiv.org/abs/2610.22488" rel="noopener noreferrer" target="_blank"><span class="jp-only paper-summary"><span class="phrase">天の川銀河</span>の巨大空洞に見られる<span class="phrase">大質量星集団</span>の<span class="phrase">膨張運動</span></span><span class="original-title" lang="en-US">Contrasting geometries of kiloparsec-scale stellar flows associated with giant Galactic cavities</span></a></h3>
+<p class="authors"><b>Nakano, S.</b>, &amp; Tachihara, K.</p>
+<p class="venue"><span lang="ja">プレプリント · 2026年10月</span></p>
+<div class="ink-links"><a class="textlink paper-pdf" href="https://arxiv.org/pdf/2610.22488" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v5h5M8.5 12h7M8.5 16h5"></path></svg><span lang="ja">arXiv版PDF</span></a><a class="textlink" href="https://arxiv.org/abs/2610.22488" rel="noopener noreferrer" target="_blank">arXiv:2610.22488</a><a class="textlink" href="research.html#galaxy"><span lang="ja">研究紹介</span></a></div>
+</div>
+</article>
+</section>
+<section class="frame reading-list" id="herald"><h2><span lang="ja">天文月報</span></h2>
+<article class="citation-entry cover-story"><figure aria-describedby="cover-comment" class="issue"><a href="https://www.asj.or.jp/jp/activities/geppou/item/118-12_H1.pdf" rel="noopener noreferrer" target="_blank"><img alt="『天文月報』2025年12月号の表紙。左下に大質量星候補の固有運動図を掲載（PDF）" decoding="async" height="678" loading="lazy" src="../assets/geppou-2025-12-cover.jpg" width="480"/></a><figcaption><span lang="ja"><b>出典</b>　<cite>『天文月報』</cite><br/>2025年12月号 表紙<br/>表紙製作　藤原雅樹<br/>© 日本天文学会</span></figcaption></figure>
+<div class="entry-details"><h3><a class="" href="https://www.asj.or.jp/jp/activities/geppou/item/118_12_744.pdf" rel="noopener noreferrer" target="_blank"><span lang="ja"><span class="phrase">星の運動から探る</span><span class="phrase">小マゼラン銀河の</span><span class="phrase">銀河相互作用</span></span></a></h3>
+<p class="authors"><span lang="ja">中野 覚矢</span></p>
+<p class="venue"><span lang="ja">天文月報 · 2025年12月号（第118巻）744–754頁 · EUREKA</span></p>
+<p class="note"><span lang="ja">星間ガスの運動を知るために、私たちはなぜ大質量星に着目したのか。セファイドまでの距離と固有運動を組み合わせると、小マゼラン銀河のどのような運動が見えてくるのか。2025年に発表した2編の論文をもとに解説しました。</span></p><p class="cover-note" id="cover-comment"><span lang="ja">表紙左下に掲載されたのは、この記事で紹介した大質量星候補の固有運動図です。矢印の色は星が動く方向を、長さは天球面上での速さを表します。</span></p><div class="ink-links"><a class="textlink" href="https://www.asj.or.jp/jp/activities/geppou/item/118_12_744.pdf" rel="noopener noreferrer" target="_blank"><span lang="ja">記事全文 · PDF</span></a><a class="textlink" href="https://www.asj.or.jp/jp/activities/geppou/item/118_12_744.pdf#page=4" rel="noopener noreferrer" target="_blank"><span lang="ja">第2節　大質量星</span></a><a class="textlink" href="https://www.asj.or.jp/jp/activities/geppou/item/118_12_744.pdf#page=8" rel="noopener noreferrer" target="_blank"><span lang="ja">第3節　セファイド</span></a><a class="textlink" href="https://www.asj.or.jp/jp/activities/geppou/item/118-12_H1.pdf" rel="noopener noreferrer" target="_blank"><span lang="ja">表紙を見る · PDF</span></a><a class="textlink" href="https://www.asj.or.jp/jp/activities/geppou/2025/entry1087.html" rel="noopener noreferrer" target="_blank"><span lang="ja">目次</span></a></div>
+</div>
+</article>
+</section>
+<section class="frame reading-list" id="thesis"><h2 id="other"><span lang="ja">博士論文</span></h2>
+<article class="citation-entry"><div class="year">2026</div>
+<div class="entry-details"><h3><a class="" href="../assets/satoya-nakano-phd-thesis-2026.pdf" rel="noopener noreferrer" target="_blank"><span lang="ja">小マゼラン銀河における若い星種族の三次元運動から探る銀河相互作用の描像</span></a></h3>
+<p class="authors"><span lang="ja">中野 覚矢</span></p>
+<p class="venue"><span lang="ja">博士論文 · 名古屋大学大学院理学研究科</span></p>
+<div class="ink-links"><a class="textlink paper-pdf" href="../assets/satoya-nakano-phd-thesis-2026.pdf" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v5h5M8.5 12h7M8.5 16h5"></path></svg><span lang="ja">博士論文全文（PDF・25.1 MB）</span></a><a class="textlink" href="https://www.phys.nagoya-u.ac.jp/study/defense/docs/Nakano.Satoya.pdf" rel="noopener noreferrer" target="_blank"><span lang="ja">博士論文の発表要旨（PDF）</span></a></div>
+</div>
+</article>
+</section>
+<section class="frame reading-list" id="proceedings"><h2><span lang="ja">国際会議録</span></h2>
+<article class="citation-entry"><div class="year">2022</div>
+<div class="entry-details"><h3 class="paper-title"><a class="" href="https://doi.org/10.1117/12.2628269" rel="noopener noreferrer" target="_blank"><span class="jp-only paper-summary"><span class="phrase">野辺山45m電波望遠鏡</span>に搭載したミリ波<span class="phrase">補償光学</span>用2素子<span class="phrase">波面センサー</span>の感度と応答特性</span><span class="original-title" lang="en-US">Characterization of sensitivity and responses of a 2-element prototype wavefront sensor for millimeter-wave adaptive optics attached to the Nobeyama 45m Telescope</span></a></h3>
+<p class="authors"><b>Nakano, S.</b>, Tamura, Y., Taniguchi, A., Okumura, S., Kawabe, R., Okada, N., Nakamura, T., &amp; Fukasaku, Y.</p>
+<p class="venue">Proceedings of SPIE · 12185, 121856Z</p>
+<div class="ink-links"><a class="textlink paper-pdf" href="https://www.spiedigitallibrary.org/conference-proceedings-of-spie/12185/121856Z/Characterization-of-sensitivity-and-responses-of-a-2-element-prototype/10.1117/12.2628269.full" rel="noopener noreferrer" target="_blank"><span lang="ja">SPIE掲載版</span></a><a class="textlink" href="https://doi.org/10.1117/12.2628269" rel="noopener noreferrer" target="_blank">DOI 10.1117/12.2628269</a><a class="textlink" href="https://arxiv.org/abs/2207.07196" rel="noopener noreferrer" target="_blank">arXiv</a><a class="textlink" href="https://www.asj.or.jp/jp/activities/geppou/item/116-1_41.pdf#page=4" rel="noopener noreferrer" target="_blank"><span lang="ja">『天文月報』渡航報告（早川幸男基金）· PDF</span></a></div>
+</div>
+</article>
+</section>
+<section class="frame reading-list jp-only" id="summer-school" lang="ja"><h2><span class="phrase">天文・天体物理</span><span class="phrase">若手夏の学校</span></h2>
+<article class="citation-entry" id="school-2024"><div class="year">2024</div>
+<div class="entry-details">
+<h3><a href="https://astro-wakate.sakura.ne.jp/ss2024/shiryou/%E3%82%A2%E3%83%96%E3%82%B9%E3%83%88%EF%BC%9A%E9%8A%80%E6%B2%B3%E9%8A%80%E6%B2%B3%E5%9B%A3%E5%88%86%E7%A7%91%E4%BC%9A/#:~:text=%E8%AC%9B%E6%BC%94a%2D24" rel="noopener noreferrer" target="_blank">位置天文衛星Gaiaによって同定した小マゼラン銀河の大質量星候補から探る銀河相互作用</a></h3>
+<p class="authors">中野 覚矢</p>
+<p class="venue">第54回　銀河・銀河団分科会</p>
+<div class="ink-links"><a class="textlink" href="https://astro-wakate.sakura.ne.jp/ss2024/shiryou/%E3%82%A2%E3%83%96%E3%82%B9%E3%83%88%EF%BC%9A%E9%8A%80%E6%B2%B3%E9%8A%80%E6%B2%B3%E5%9B%A3%E5%88%86%E7%A7%91%E4%BC%9A/#:~:text=%E8%AC%9B%E6%BC%94a%2D24" rel="noopener noreferrer" target="_blank">講演予稿</a><a class="textlink" href="https://astro-wakate.sakura.ne.jp/ss2024/wp-content/uploads/2024/08/proceedings24_galaxy_ver2_2.pdf#page=119" rel="noopener noreferrer" target="_blank">集録本文 · PDF（119ページ～）</a></div>
+<p class="school-award"><a class="textlink" href="https://astro-wakate.sakura.ne.jp/ss2024/award/#:~:text=%E4%B8%AD%E9%87%8E%20%E8%A6%9A%E7%9F%A2" rel="noopener noreferrer" target="_blank">オーラルアワード　同率第2位</a></p>
+</div></article>
+<article class="citation-entry" id="school-2022"><div class="year">2022</div>
+<div class="entry-details">
+<h3><a href="https://astro-wakate.sakura.ne.jp/ss2022/wp-content/uploads/2022/08/%E8%A6%B3%E6%B8%AC%E6%A9%9F%E5%99%A8.pdf#page=18" rel="noopener noreferrer" target="_blank">ミリ波補償光学（MAO）の実現に向けた波面センサの開発と実証</a></h3>
+<p class="authors">中野 覚矢</p>
+<p class="venue">第52回　観測機器分科会</p>
+<div class="ink-links"><a class="textlink" href="https://astro-wakate.sakura.ne.jp/ss2022/wp-content/uploads/2022/08/%E8%A6%B3%E6%B8%AC%E6%A9%9F%E5%99%A8.pdf#page=18" rel="noopener noreferrer" target="_blank">講演予稿 · PDF</a><a class="textlink" href="https://astro-wakate.sakura.ne.jp/ss2022/wp-content/uploads/2022/09/proceedings22_instrument_3.pdf#page=30" rel="noopener noreferrer" target="_blank">集録本文 · PDF（30ページ～）</a></div>
+<p class="school-award"><a class="textlink" href="https://astro-wakate.sakura.ne.jp/ss2022/award#:~:text=%E4%B8%AD%E9%87%8E%E8%A6%9A%E7%9F%A2" rel="noopener noreferrer" target="_blank">オーラルアワード　同率第1位</a></p>
+</div></article>
+<article class="citation-entry" id="school-2021"><div class="year">2021</div>
+<div class="entry-details">
+<h3><a href="https://astro-wakate.sakura.ne.jp/ss2021/wp-content/uploads/2021/08/abst_galaxy21-1.pdf#page=5" rel="noopener noreferrer" target="_blank">銀河団SPT-CL J0615−5746に属するCO分子輝線銀河が示す環境効果による星形成活動の抑制</a></h3>
+<p class="authors">中野 覚矢</p>
+<p class="venue">第51回　銀河・銀河団分科会</p>
+<div class="ink-links"><a class="textlink" href="https://astro-wakate.sakura.ne.jp/ss2021/wp-content/uploads/2021/08/abst_galaxy21-1.pdf#page=5" rel="noopener noreferrer" target="_blank">講演予稿 · PDF</a><a class="textlink" href="https://astro-wakate.sakura.ne.jp/ss2021/wp-content/uploads/2021/08/proceedings21_galaxy-1.pdf#page=31" rel="noopener noreferrer" target="_blank">集録本文 · PDF（31ページ～）</a></div>
+<p class="school-award"><a class="textlink" href="https://astro-wakate.sakura.ne.jp/ss2021/oralawards/#:~:text=%E4%B8%AD%E9%87%8E%E8%A6%9A%E7%9F%A2" rel="noopener noreferrer" target="_blank">オーラルアワード　同率第1位</a></p>
+</div></article>
+</section>
+<section class="catalogs" id="data"><div class="frame"><p class="kicker"><span lang="ja">小マゼラン銀河</span></p>
+<div class="catalog-head"><h2><span lang="ja">公開データ</span></h2><a class="textlink" href="#journal"><span lang="ja">論文一覧を見る</span></a></div><p class="note data-lead"><span lang="ja">小マゼラン銀河の星を調べた2本の論文と、それぞれの表1に収録した天体カタログを公開しています。カタログは固定幅のテキスト形式で、冒頭に各項目の定義と単位を記載しています。</span></p>
+<div class="data-grid"><article class="catalog" id="cepheids"><p class="tag">Gaia DR3 · OGLE-IV · VMC</p>
+<h3><span lang="ja">古典的セファイド <span class="phrase">4,236個</span></span></h3>
+<div class="dataset-ref"><p class="source-label"><span lang="ja">関連論文</span></p><h4><a class="source-paper" href="https://doi.org/10.3847/2041-8213/adce0b" rel="noopener noreferrer" target="_blank"><span lang="ja"><span class="phrase">小マゼラン銀河</span>の<span class="phrase">古典的セファイド</span>に見られる2方向の<span class="phrase">膨張運動</span></span></a></h4><p class="venue">Nakano, S., &amp; Tachihara, K. (2025) · ApJL 985, L5</p><div class="ink-links"><a class="textlink paper-pdf" href="https://iopscience.iop.org/article/10.3847/2041-8213/adce0b/pdf" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v5h5M8.5 12h7M8.5 16h5"></path></svg><span lang="ja">本文PDF</span></a><a class="textlink" href="#cepheids-paper"><span lang="ja">書誌情報・関連報道</span></a><a class="textlink" href="https://doi.org/10.3847/2041-8213/adce0b" rel="noopener noreferrer" target="_blank">DOI</a><a class="textlink" href="https://iopscience.iop.org/article/10.3847/2041-8213/adce0b#apjladce0bt1" rel="noopener noreferrer" target="_blank"><span lang="ja">論文の表1</span></a><a class="textlink" href="https://arxiv.org/abs/2503.22866" rel="noopener noreferrer" target="_blank">arXiv</a></div></div>
+<p><span lang="ja">古典的セファイド4,236個の距離と固有運動を収録しています。小マゼラン銀河全体の運動を差し引いた固有運動も掲載しています。銀河の内部運動の解析には、固有運動が平均から大きく外れた星を除く4,105個を用いました。</span></p>
+<div class="catalog-files"><a class="download-table" download="apjladce0bt1_mrt.txt" href="../assets/data/apjladce0bt1_mrt.txt"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg><span lang="ja">表1をダウンロード</span><small>TXT · 960 kB</small></a><div class="ink-links"><a class="textlink" href="https://content.cld.iop.org/journals/2041-8205/985/1/L5/revision1/apjladce0bt1_mrt.txt" rel="noopener noreferrer" target="_blank"><span lang="ja">出版社のデータ</span></a><a class="textlink" href="../assets/CEP_inPM_ex_v2.png" rel="noopener noreferrer" target="_blank"><span lang="ja">図2 · PNG</span></a></div></div>
+<aside class="catalog-note"><span lang="ja"><strong>図2の再現について</strong> 表1の距離（<code>Dstar</code>）は0.1 kpc刻みで記載されています。この値を使って55 kpc未満の星と70 kpcを超える星を選ぶと、図2の平均固有運動を求めた星の数とわずかに異なります。</span></aside>
+
+</article>
+<article class="catalog" id="massive"><p class="tag">Gaia DR3 · VizieR</p>
+<h3><span lang="ja">大質量星候補 <span class="phrase">7,426個</span></span></h3>
+<div class="dataset-ref"><p class="source-label"><span lang="ja">関連論文</span></p><h4><a class="source-paper" href="https://doi.org/10.3847/1538-4365/adb8de" rel="noopener noreferrer" target="_blank"><span lang="ja"><span class="phrase">大質量星</span>の運動が示す<span class="phrase">大小マゼラン銀河</span>の<span class="phrase">相互作用</span></span></a></h4><p class="venue">Nakano, S., Tachihara, K., &amp; Tamashiro, M. (2025) · ApJS 277, 62</p><div class="ink-links"><a class="textlink paper-pdf" href="https://iopscience.iop.org/article/10.3847/1538-4365/adb8de/pdf" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v5h5M8.5 12h7M8.5 16h5"></path></svg><span lang="ja">本文PDF</span></a><a class="textlink" href="#massive-stars-paper"><span lang="ja">書誌情報・関連報道</span></a><a class="textlink" href="https://doi.org/10.3847/1538-4365/adb8de" rel="noopener noreferrer" target="_blank">DOI</a><a class="textlink" href="https://iopscience.iop.org/article/10.3847/1538-4365/adb8de#apjsadb8det1" rel="noopener noreferrer" target="_blank"><span lang="ja">論文の表1</span></a><a class="textlink" href="https://arxiv.org/abs/2502.12251" rel="noopener noreferrer" target="_blank">arXiv</a></div></div>
+<p><span lang="ja">私たちはGaiaの測光データを使い、誕生時の質量が太陽の8倍以上と推定される大質量星候補を7,426個選びました。カタログには座標、等級、固有運動などを収録しています。VizieRでは、天球上の座標や等級を指定して星を検索できます。</span></p>
+<div class="catalog-files"><a class="download-table" download="apjsadb8det1_mrt.txt" href="../assets/data/apjsadb8det1_mrt.txt"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg><span lang="ja">表1をダウンロード</span><small>TXT · 1.91 MB</small></a><div class="ink-links"><a class="textlink" href="https://content.cld.iop.org/journals/0067-0049/277/2/62/revision1/apjsadb8det1_mrt.txt" rel="noopener noreferrer" target="_blank"><span lang="ja">出版社のデータ</span></a><a class="textlink" href="../assets/SMC_inPM_color_ex_v2.png" rel="noopener noreferrer" target="_blank"><span lang="ja">図10 · PNG</span></a><a class="textlink" href="https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/277/62" rel="noopener noreferrer" target="_blank">VizieR J/ApJS/277/62</a><a class="textlink" href="https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/277/62" rel="noopener noreferrer" target="_blank"><span lang="ja">CDSカタログ</span></a></div></div>
+<aside class="catalog-note"><span lang="ja"><strong>図10の標本について</strong> 固有運動が平均から大きく外れた星を除き、大質量星候補7,261個を図に示しました。表1では、<code>PM-2s-clip</code> が <code>True</code> の星が該当します。</span></aside>
+
+</article>
+</div>
+<div class="catalog-bottom"><p><span lang="ja">両論文の表1を改変せずに掲載しています。</span> <a class="textlink" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a></p><div class="ink-links"><a class="textlink" href="#journal"><span lang="ja">査読付き論文</span></a><a class="textlink" href="#accepted"><span lang="ja">掲載決定</span></a><a class="textlink" href="#preprints"><span lang="ja">プレプリント</span></a><a class="textlink" href="#herald"><span lang="ja">天文月報</span></a><a class="textlink" href="#thesis"><span lang="ja">博士論文</span></a><a class="textlink" href="#proceedings"><span lang="ja">国際会議録</span></a><a class="textlink jp-only" href="#summer-school" lang="ja">夏の学校</a></div></div></div>
+</section>
+</main>
+<footer><div class="frame foot"><div><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i></span>Satoya Nakano</a><p><span class="role">Independent Researcher</span></p>
+</div>
+<div class="foot-right"><button aria-controls="contact" aria-haspopup="dialog" class="mail" data-contact="" hidden="" type="button"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><rect height="15" rx="3" width="20" x="2" y="4.5"></rect><path d="m3 6 9 7 9-7"></path></svg><span lang="ja">メールアドレスを表示</span></button><span data-contact-fallback=""><span lang="ja">メールアドレスはCVに記載しています。</span></span><div class="profiles"><a class="profile" href="https://orcid.org/0009-0001-8036-7296" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M8 11v5m0-8h.04M11 16V8h2.2c5.2 0 5.2 8 0 8z"></path></svg>ORCID</a><a class="profile" href="https://scixplorer.org/search?q=author%3A%22Nakano%2C%20Satoya%22" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M12 5c-3-2-6.5-2-10-1v15q5-1.8 10 1 5-2.8 10-1V4c-3.6-1-7-1-10 1v15"></path></svg>NASA SciX</a><a class="profile" href="https://scholar.google.com/citations?user=YoiNsMsAAAAJ" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5m4-2v7"></path></svg>Google Scholar</a><a class="profile" href="https://github.com/nasatoya" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M9 22v-3.7c-3.4.8-3.9-1.3-3.9-1.3-.5-1.4-1.4-1.8-1.4-1.8M15 22v-3.7c0-1-.1-1.7-.8-2.3 3.2-.4 6-1.5 6-6.4 0-1.4-.4-2.5-1.3-3.5.2-.5.6-1.9-.1-3.5-1.2-.2-3.5 1.2-4 1.6a11 11 0 0 0-5.6 0C8.4 3.6 6.7 2.4 5 2.6c-.6 1.6-.3 3 .1 3.5a5.1 5.1 0 0 0-1.4 3.5c0 4.8 2.8 6 6.1 6.4-.7.7-.8 1.5-.8 2.3"></path></svg>GitHub</a></div>
+</div>
+</div>
+<div class="frame footbase"><span>© Satoya Nakano</span><a href="../assets/fonts/NOTICE.txt" rel="noopener noreferrer" target="_blank"><span lang="ja">使用フォント</span></a><span><span lang="ja">2026年12月更新</span></span></div>
+</footer>
+<dialog aria-labelledby="contact-title" id="contact"><button aria-label="閉じる" class="close" data-close="" type="button"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"></path></svg></button><p class="kicker"><span lang="ja">お問い合わせ</span></p>
+<h2 id="contact-title">Satoya Nakano</h2>
+<p><span lang="ja">研究についてのご質問や、共同研究・取材のご相談はメールでお寄せください。</span></p>
+<div class="mailrow"><a data-mail-link="" dir="ltr"></a><button aria-label="メールアドレスをコピー" class="copier" type="button"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><rect height="14" rx="2" width="12" x="8" y="8"></rect><path d="M5 16H3V2h12v3"></path></svg></button></div>
+<div class="copy-state" role="status"></div>
+<div class="profiles"><a class="profile" href="https://orcid.org/0009-0001-8036-7296" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M8 11v5m0-8h.04M11 16V8h2.2c5.2 0 5.2 8 0 8z"></path></svg>ORCID</a><a class="profile" href="https://scixplorer.org/search?q=author%3A%22Nakano%2C%20Satoya%22" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M12 5c-3-2-6.5-2-10-1v15q5-1.8 10 1 5-2.8 10-1V4c-3.6-1-7-1-10 1v15"></path></svg>NASA SciX</a><a class="profile" href="https://scholar.google.com/citations?user=YoiNsMsAAAAJ" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5m4-2v7"></path></svg>Google Scholar</a><a class="profile" href="https://github.com/nasatoya" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M9 22v-3.7c-3.4.8-3.9-1.3-3.9-1.3-.5-1.4-1.4-1.8-1.4-1.8M15 22v-3.7c0-1-.1-1.7-.8-2.3 3.2-.4 6-1.5 6-6.4 0-1.4-.4-2.5-1.3-3.5.2-.5.6-1.9-.1-3.5-1.2-.2-3.5 1.2-4 1.6a11 11 0 0 0-5.6 0C8.4 3.6 6.7 2.4 5 2.6c-.6 1.6-.3 3 .1 3.5a5.1 5.1 0 0 0-1.4 3.5c0 4.8 2.8 6 6.1 6.4-.7.7-.8 1.5-.8 2.3"></path></svg>GitHub</a></div>
+</dialog>
+<dialog aria-labelledby="view-title" id="viewer"><button aria-label="閉じる" class="close" data-close="" type="button"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"></path></svg></button><div class="viewer-area"></div>
+</dialog>
+
+
+</body></html>
