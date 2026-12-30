@@ -1,0 +1,39 @@
+Fonts for Satoya Nakano's personal website
+
+Spica Neue Regular and Bold
+Distribution: https://thepopp.com/fonts/
+Original archive: https://thepopp.com/download/1299/
+Release: Spica Neue Font Family v1.0, February 2015
+The original v1.0 archive includes the Apache License, Version 2.0.
+See Spica-Neue-LICENSE.txt and Spica-Neue-README.txt for the original
+license and the author's release documentation.
+The source components of this version predate the 20 April 2015 change
+to the Source Han Sans license:
+https://ccjktype.fonts.adobe.com/2015/04/shs-v1002-update.html
+
+The web versions spica-neue-regular.woff2 and spica-neue-bold.woff2
+were modified for this website. Glyphs were subset for the site's text,
+kana and punctuation, the files were converted from TrueType to WOFF2
+with fontTools, and modification notices were added to font metadata.
+The original glyph designs have not been redrawn.
+
+Original copyright notices embedded in Spica Neue:
+[Spica Neue]
+Copyright(c): Jun Akizaki, 2015
+
+[Source Han Sans]
+Copyright(c) 2014 Adobe Systems Incorporated. All Rights Reserved.
+
+[Open Sans]
+Copyright (c) 2010-2011, Google Corporation. 
+
+[M+ OUTLINE FONTS]
+Copyright(c) 2015 M+ FONTS PROJECT
+
+
+Roboto (Google Fonts, v51, Latin variable, 100-900)
+Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)
+Unmodified font distributed under the SIL Open Font License, Version 1.1.
+See Roboto-OFL.txt.
+https://fonts.google.com/specimen/Roboto
+https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2
