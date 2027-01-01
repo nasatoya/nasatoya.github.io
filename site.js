@@ -126,6 +126,11 @@ syncCloudLabels();
 let current=0;
 function show(k){
   current=k;
+  const lmc=$('.sky.lmc img[data-srcset]');
+  if(k===1 && lmc){
+    lmc.srcset=lmc.dataset.srcset;
+    delete lmc.dataset.srcset;
+  }
   $$('.sky').forEach((el,n)=>el.classList.toggle('current',k===n));
   $$('.thumb').forEach((el,n)=>el.setAttribute('aria-pressed',String(k===n)));
   $$('[data-source]').forEach((el,n)=>el.hidden=n!==k);
@@ -204,7 +209,9 @@ for(const box of $$('.mw-loop')){
   let near=false,auto=!motion.matches&&!navigator.connection?.saveData;
   const update=()=>{
     const play=near&&auto;
-    const small=frame.dataset.smallGif&&matchMedia('(max-width: 700px)').matches;
+    const connection=navigator.connection;
+    const small=frame.dataset.smallGif&&(matchMedia('(max-width: 700px)').matches||
+      connection?.saveData||['slow-2g','2g','3g'].includes(connection?.effectiveType));
     const source=play?(small?frame.dataset.smallGif:frame.dataset.gif):poster;
     if(frame.getAttribute('src')!==source)frame.src=source;
     box.classList.toggle('is-playing',play);

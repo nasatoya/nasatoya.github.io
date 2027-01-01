@@ -168,7 +168,7 @@ async function begin(m){
   schedule();
 }
 function down(e){
-  if(e.button!==0||!e.isPrimary||!onSMC())return;
+  if(reduced.matches||e.button!==0||!e.isPrimary||!onSMC())return;
   cancel();
   pointer={id:e.pointerId,x:e.clientX,y:e.clientY};
   try{hit.setPointerCapture(e.pointerId)}catch{cancel();return}
@@ -198,8 +198,8 @@ expand.addEventListener('click',cancel);
 window.addEventListener('blur',cancel);
 window.addEventListener('pagehide',cancel);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
-reduced.addEventListener('change',cancel);
-const sync=()=>{hit.hidden=!onSMC();cancel()};
+const sync=()=>{hit.hidden=reduced.matches||!onSMC();cancel()};
+reduced.addEventListener('change',sync);
 new MutationObserver(sync).observe(smc,{attributes:true,attributeFilter:['class']});
 const ro=new ResizeObserver(measure);
 for(const el of [smc,hero,hero.querySelector('.lead h1'),hero.querySelector('.sky-line')])ro.observe(el);
