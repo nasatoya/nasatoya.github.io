@@ -97,9 +97,9 @@ function measure(){
   layer.style.cssText='left:'+left+'px;top:'+top+'px;width:'+w+'px;height:'+h+'px';
   layer.style.maskImage=css.maskImage||css.webkitMaskImage;layer.style.maskComposite=css.maskComposite||'add';
   if(!layer.style.maskImage)layer.style.webkitMaskImage=css.webkitMaskImage;
-  const l=mobile.matches?0:Math.max(content.right-b.left+10,left+w*.17);
+  const l=mobile.matches?0:Math.max(content.right-b.left+4,left+w*.075);
   const k=Math.max(bar,top),bottom=Math.min(top+h,controls.top-b.y-5);
-  const right=Math.min(b.width,left+w);
+  const right=Math.min(b.width,left+w*(mobile.matches?1:.91));
   hit.style.cssText='left:'+l+'px;top:'+k+'px;width:'+Math.max(0,right-l)+'px;height:'+Math.max(0,bottom-k)+'px';
   badge.style.top=mobile.matches?'14px':'24px';badge.style.right=mobile.matches?'5%':'9%';
   if(mode&&draw)schedule();
