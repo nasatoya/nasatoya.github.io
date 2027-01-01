@@ -1,0 +1,16 @@
+/* The existing kicker keeps its flex gap, text width and baseline throughout. */
+.cep-motion-label{position:relative}
+.cep-motion-label,.cep-motion-title{cursor:pointer}
+.cep-motion-label:focus-visible{outline:2px solid var(--ice);outline-offset:5px}
+.cep-motion-label.cep-motion-playing::before{opacity:0}
+.cep-motion-label>.cep-motion-trace{position:absolute;inset:50% auto auto 0;width:0;height:0;pointer-events:none;overflow:visible}
+.cep-motion-trace>svg{display:block;width:1px;height:1px;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cep-motion-trace .cep-motion-guide{stroke:var(--ice);stroke-width:1;opacity:.25}
+.cep-motion-trace .cep-motion-curve{stroke:#b7e6ff;stroke-width:1.45}
+.cep-motion-trace .cep-motion-halo{stroke:#5ec8ff;stroke-width:4;filter:blur(3px);opacity:.54}
+.cep-motion-trace .cep-motion-light{position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;opacity:0;border-radius:50%;background:white;box-shadow:0 0 4px 1px #d3f5ff,0 0 10px 3px #6ccfff,0 0 19px 6px #4394fd88}
+@media (prefers-reduced-motion:reduce),print{
+  .cep-motion-label>.cep-motion-trace{display:none}
+  .cep-motion-label.cep-motion-playing::before{opacity:1}
+  .cep-motion-label,.cep-motion-title{cursor:auto}
+}

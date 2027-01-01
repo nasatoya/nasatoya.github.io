@@ -1,0 +1,34 @@
+/* The heading itself retains its normal metrics and stays selectable. */
+@media (prefers-reduced-motion:no-preference) {
+  .lead.has-letter-motion h1{position:relative}
+  .lead.has-letter-motion h1>span{opacity:0}
+  .lead .letter-orbits{position:absolute;inset:0;display:block;font:inherit;pointer-events:none;user-select:none;-webkit-user-select:none;animation:letter-duration 3.32s both}
+  .lead .letter-point{position:absolute;display:block;width:max-content;font:inherit;letter-spacing:inherit;animation:letter-drift 3s var(--letter-delay) both}
+  .lead .letter-point::before{display:block;content:attr(data-letter)}
+  .lead .letter-given::before{padding-bottom:.09em;background:linear-gradient(110deg,#fff 12%,#e8f2ff 45%,#a9d0ff 82%) var(--letter-offset) 0 / var(--letter-width) 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+  .lead .letter-vector{position:absolute;left:calc(50% + .03em);height:clamp(1.1px,.016em,2px);color:#91deff;background:currentColor;transform-origin:left center;opacity:0;filter:drop-shadow(0 0 .035em #38b0ff99);animation:letter-trace 3s var(--letter-delay) both}
+  .lead .letter-vector::before,.lead .letter-vector::after{content:"";position:absolute;top:50%;box-sizing:border-box}
+  .lead .letter-vector::before{left:0;width:clamp(4px,.058em,9px);aspect-ratio:1;border-radius:50%;border:1px solid currentColor;background:#102031;transform:translate(-50%,-50%)}
+  .lead .letter-vector::after{right:0;width:clamp(4px,.075em,12px);aspect-ratio:1;border:clamp(1.25px,.017em,2px) solid currentColor;border-width:clamp(1.25px,.017em,2px) clamp(1.25px,.017em,2px) 0 0;transform:translateY(-50%) rotate(45deg)}
+  .lead.has-letter-motion>.kicker{--letter-room:var(--letter-rise);animation:letter-space 3.32s both}
+  .lead.has-letter-motion>.identity{--letter-room:var(--letter-drop);animation:letter-space 3.32s both}
+}
+@keyframes letter-duration{
+  0%,100%{opacity:1}
+}
+@keyframes letter-space{
+  0%{transform:none;animation-timing-function:cubic-bezier(.24,.6,.18,1)}
+  25%,72%{transform:translateY(var(--letter-room));animation-timing-function:cubic-bezier(.34,0,.2,1)}
+  100%{transform:none}
+}
+@keyframes letter-drift{
+  0%,5%{transform:none;animation-timing-function:cubic-bezier(.35,.03,.22,.97)}
+  48%{transform:translate(calc(var(--letter-x)*.89),calc(var(--letter-y)*.89));animation-timing-function:linear}
+  65%{transform:translate(var(--letter-x),var(--letter-y));animation-timing-function:cubic-bezier(.44,0,.18,1)}
+  100%{transform:none}
+}
+@keyframes letter-trace{
+  0%,14%{transform:rotate(var(--letter-angle)) scaleX(.06);opacity:0;animation-timing-function:cubic-bezier(.2,.75,.3,1)}
+  39%,63%{transform:rotate(var(--letter-angle)) scaleX(1);opacity:1;animation-timing-function:ease}
+  82%,100%{transform:rotate(var(--letter-angle)) scaleX(.3);opacity:0}
+}

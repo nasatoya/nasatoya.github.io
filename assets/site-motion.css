@@ -1,0 +1,23 @@
+/* Shared A2 motion surface, outside document flow. */
+.a2-flight,.a2-flight[popover]{
+  position:fixed;inset:0;width:100%;height:100%;padding:0;margin:0;
+  border:0;overflow:hidden;pointer-events:none;background:transparent;
+  z-index:12;contain:strict
+}
+.a2-flight::backdrop{pointer-events:none;background:transparent}
+.a2-flight .motionStar,.a2-flight .streak{
+  position:absolute;left:0;top:0;pointer-events:none;transform-origin:center;will-change:transform
+}
+.a2-flight .motionStar{z-index:1;overflow:visible;filter:drop-shadow(0 0 6px #69ccffb0) drop-shadow(0 0 15px #79adff66)}
+.a2-flight .streak{height:2px;width:1px;background:#c3ebff;border-radius:1px;box-shadow:0 0 7px #74caff85;transform-origin:0 50%}
+.brand .mark.a2-away>.p2,.brand .mark.a2-swapping>i{visibility:hidden}
+.a2-cloud,.a2-halo{position:absolute;inset:0;display:block;pointer-events:none}
+.a2-cloud .a2{display:block;position:relative;width:100%;height:100%;overflow:visible}
+.a2-halo{background:radial-gradient(ellipse,#c6e9ff55,transparent 68%);opacity:0}
+[data-contact] .icon{overflow:visible}
+.mailrow .a2-address{display:block;width:1.45em;flex:none}
+.mailrow .a2-address .a2{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 6px #95d9ff88)}
+.mailrow .a2-address.a2-inflight{visibility:hidden}
+.mailrow .a2-address+a{margin-right:auto}
+@media(max-width:380px){.mailrow .a2-address{width:1.1em}.mailrow .a2-address+a{font-size:clamp(.8rem,4.2vw,.95rem)}}
+@media(prefers-reduced-motion:reduce){.a2-flight{display:none!important}}

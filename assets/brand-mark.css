@@ -361,3 +361,30 @@
 49.162304%{transform:rotate(292deg) translate(-16%,0%) rotate(-238deg) scale(0.055799999999999995,0.0702);opacity:1;animation-timing-function:cubic-bezier(0.15,0.61,0.36,1);color:var(--sn-flash);text-shadow:0 0 0.09025em rgba(var(--sn-halo),0.4655)}
 55.497382%,100%{transform:rotate(310deg) translate(-1%,0%) rotate(-254deg) scale(0.028,0.032);opacity:0;color:var(--sn-star);text-shadow:0 0 0em rgba(var(--sn-halo),0)}
 }
+/* Effects stay anchored to the same box as the regular A2 layers. */
+.brand .mark.sn-special > i{opacity:calc(1 - var(--sn-blend,0))}
+.brand .mark .sn-board{
+  position:absolute;display:block;inset:0;z-index:3;font-size:38px;line-height:1;
+  pointer-events:none;opacity:var(--sn-blend,0);mix-blend-mode:plus-lighter;
+  clip-path:inset(-75% -33% -75% -60%)
+}
+@media(max-width:700px){.brand .mark .sn-board{font-size:30px}}
+.brand .mark .sn-board > svg{
+  position:absolute;display:block;inset:0;width:100%;height:100%;overflow:visible;
+  transform-origin:50% 50%;pointer-events:none
+}
+.brand .mark .sn-board > span{
+  display:block;position:absolute;inset:0;margin:auto;box-sizing:border-box;
+  width:1em;height:1em;border-radius:50%;pointer-events:none;opacity:0;
+  transform-origin:center;mix-blend-mode:screen
+}
+.brand .mark .sn-board .sn-point{background:currentColor;box-shadow:0 0 .04em currentColor;border-radius:999px}
+.brand .mark .sn-board .sn-orbit{border:1px solid currentColor;box-shadow:0 0 .035em currentColor,inset 0 0 .025em currentColor}
+.brand .mark .sn-board .sn-glow{background:radial-gradient(circle,currentColor,transparent 68%)}
+.brand .mark .sn-board .sn-flare{
+  height:1px;background:linear-gradient(90deg,transparent,currentColor 47%,#fff 50%,currentColor 53%,transparent)
+}
+.brand .mark .sn-board .sn-core{
+  background:#02030a;mix-blend-mode:normal;border:1px solid #ffe3be;
+  box-shadow:0 0 .025em #fffcde,0 0 .075em #ff9d6e,0 0 .2em #ff956d66
+}
