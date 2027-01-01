@@ -79,6 +79,44 @@ function layer(parent=document.body){
 const hold=m=>document.dispatchEvent(new CustomEvent('a2:hold',{detail:m}));
 const release=m=>document.dispatchEvent(new CustomEvent('a2:release',{detail:m}));
 
+// Carry only the current star's normalized position and size across the
+// navigation. Consume the fragment before site.js reads the section anchor.
+const tripMs=4530;
+const incoming=(()=>{
+ if(!/^\/(?:ja\/)?$/.test(location.pathname))return;
+ const token=/^#a2-return\.(\d{1,4})\.(\d{1,4})\.(\d{1,4})$/.exec(location.hash);
+ if(!token)return;
+ try{history.replaceState(history.state,'',location.pathname+location.search)}catch{return}
+ const start=token.slice(1).map(n=>Number(n)/1000);
+ if(start.every(n=>n<=1)&&start[2]>0&&!silent())return start;
+})();
+function returningStar(air,start,t,head){
+ const w=air.box.clientWidth,h=air.box.clientHeight;
+ const [x,y,m]=head?xy(air.box,head):[0,0,mobile.matches?30:38];
+ const off=w+2*m,u=part(t,0,.207),v=part(t,.305,.627);
+ function path(a){
+   if(a<.207){
+     const f=part(a,0,.207),d=f*f*f;
+     return [mixed(start[0]*w,off,d)-.08*w*sine(f),mixed(start[1]*h,h*.25,d)+.105*h*sine(f)];
+   }
+   if(a<.305)return [off,.25*h];
+   if(a<.627){
+     const f=part(a,.305,.627),g=1-f;
+     return [off*g*g*g+3*w*(.955*g+.52*f)*g*f+x*f*f*f,h*(.25*g*g*g+3*(.963*g+.157*f)*g*f)+y*f*f*f];
+   }
+   if(a<.712){
+     const f=part(a,.627,.712),d=f*(2-f);
+     return [mixed(x,-1.48*m,d),mixed(y,y*.46,d)];
+   }
+   const f=part(a,.712,.912);
+   return [mixed(-1.48*m,x,f*f*(2-f)),y*(.46+.54*f)+1.55*m*sine(f)*sine(f)];
+ }
+ const width=t<.207?mixed(start[2]*w,m*.47,u*u):t<.627?m*(.47+.53*v+.96*sine(v)):m*(1+.37*sine(part(t,.712,.912)));
+ const spin=360*(smooth(t,0,.207)+smooth(t,.305,.627)+smooth(t,.712,.912));
+ const len=t<.305?.064*smooth(t,0,.095):t<.712?.091*smooth(t,.305,.396):.055*(1-smooth(t,.817,.912));
+ air.trail.move(path,t,width,spin,1,len);
+}
+
 function registerBrand(head,foot){
  const clock=pilotClock();
  let below=false,flight=null,hero=null,pending=0;
@@ -95,6 +133,14 @@ function registerBrand(head,foot){
    hidden(head,below);hidden(foot,!below);
    release(below?foot:head);
    hold(below?head:foot);
+ }
+ function arrive(){
+   // Preserve the entire inbound arc, even on a slow connection.
+   const start=Math.min(.305,performance.now()/tripMs);
+   hold(head);hidden(head,true);
+   flight=layer();
+   clock.run((.912-start)*tripMs,t=>returningStar(flight,incoming,mixed(start,.912,t),head),
+     ()=>{settle();catchStar(head,-1)});
  }
  function transfer(down){
    if(below===down)return;
@@ -178,6 +224,7 @@ function registerBrand(head,foot){
  window.addEventListener('load',enqueue,{once:true});
  if(window.ResizeObserver)new ResizeObserver(enqueue).observe(document.body);
  if(!reduce.matches){hidden(foot,true);hold(foot);enqueue()}
+ if(incoming&&!silent())arrive();
  return {reset}
 }
 
@@ -256,6 +303,25 @@ function lostMotion(button){
    },()=>{reset();catchStar(m,1)});
  }
  button.addEventListener('click',play);
+ for(const link of document.querySelectorAll('.lostHome')){
+   link.addEventListener('click',e=>{
+     if(silent()||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||link.target)return;
+     const next=layer();
+     const source=air?.trail.node;
+     const [x,y,size]=xy(next.box,source?.getBoundingClientRect().width?source:m);
+     const w=next.box.clientWidth,h=next.box.clientHeight;
+     if(!w||!h||!size){next.remove();return}
+     const start=[x/w,y/h,size/w].map(n=>Math.round(part(n)*1000));
+     if(!start[2]){next.remove();return}
+     reset();air=next;spark.style.opacity='0';
+     const origin=start.map(n=>n/1000);
+     clock.run(.28*tripMs,t=>returningStar(next,origin,.28*t),()=>{next.remove();air=null});
+     // Start navigating immediately. The home page finishes the escape if
+     // it loads before the trailing edge has left the 404 page.
+     e.preventDefault();
+     location.assign(link.href+'#a2-return.'+start.join('.'));
+   });
+ }
  if(document.hidden)document.addEventListener('visibilitychange',play,{once:true});
  else play();
  return {reset}
