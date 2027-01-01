@@ -20,19 +20,23 @@ function updateLanguageLink(followViewport=false){
   target.search=currentUrl.search;
   let anchor=location.hash.slice(1);
   if(followViewport && (!anchor||movedFromAnchor)){
-    anchor='';
     const line=Math.min(185,innerHeight*.34);
-    const sections=$$('main :is(article,section,aside,figure,div.home-focus)[id]');
+    const sections=$$('main :is(article,section,aside,figure,div.home-focus,.section-index)[id]');
     const visible=sections.filter(el=>{
       const box=el.getBoundingClientRect();
       return box.top<=line&&box.bottom>line;
-    }).pop();
+    });
+    const current=visible.at(-1);
+    // Side-by-side cards share a scroll position. Keep an explicit choice or use their section.
+    const cards=visible.filter(el=>el.matches('.data-grid > .catalog, .journal-pair > .citation-entry'));
     const atBottom=scrollY+innerHeight>=document.documentElement.scrollHeight-4;
-    if(visible)anchor=visible.id;
+    if(cards.length>1)anchor=cards.find(el=>el.id===anchor)?.id||current.closest('section[id]').id;
+    else if(current)anchor=current.id;
     else if(atBottom && $('#about'))anchor='about';
     else if(atBottom && $('#data'))anchor='data';
+    else anchor='';
   }
-  if(document.getElementById(anchor)?.closest('.jp-only'))anchor='proceedings';
+  if(document.getElementById(anchor)?.closest('.jp-only'))anchor='contents';
   target.hash=anchor;
   language.href=target.href;
 }
