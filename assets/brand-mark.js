@@ -14,6 +14,31 @@
   const compact = matchMedia('(max-width:700px)');
   const active = new Map();
   const held = new Set();
+  // Keep all three original layers mounted. The font is only a fallback
+  // when SVG is unavailable. Even the rare effects move the resting paths.
+  const faces = new Map();
+  const layers = mark => faces.get(mark)?.icon || mark;
+  function mount(mark) {
+    if (typeof window.A2Motion?.logo !== 'function') return;
+    const source = window.A2Motion.logo(compact.matches);
+    let icon = layers(mark);
+    if (icon === mark) {
+      icon = document.createElement('span');
+      icon.className = 'sn-face';
+      icon.append(...mark.children);
+      mark.append(icon);
+    }
+    const paths = [...source.children];
+    paths.forEach((path, i) => {
+      const svg = source.cloneNode(false);
+      path.setAttribute('fill','currentColor');
+      svg.append(path);
+      icon.children[i].replaceChildren(svg);
+    });
+    const [l,r,s] = paths;
+    faces.set(mark,{icon,l,r,s,original:paths.map(p=>p.getAttribute('d'))});
+  }
+  marks.forEach(mount);
   const key = 'nakano-a2-order-v1';
   let order = [], last = -1;
 
@@ -48,22 +73,29 @@
     active.delete(mark);
     if (motion.board) {
       cancelAnimationFrame(motion.request);
+      const {icon,l,r,s,original} = faces.get(mark);
+      icon.removeAttribute('style');
+      [l,r,s].forEach((p,i)=>{
+        p.setAttribute('d',original[i]);
+        p.removeAttribute('style');
+        p.removeAttribute('transform');
+      });
+      motion.back.remove();
       motion.board.remove();
       mark.classList.remove('sn-special');
-      mark.style.removeProperty('--sn-blend');
       return;
     }
     // Keep completed half turns on the same layers, also during the next motion.
     if (finished && motion.turnFrame) mark.classList.toggle('frame-turned');
     if (finished && motion.turnStar) mark.classList.toggle('star-turned');
     mark.querySelectorAll('.aux').forEach(node => node.remove());
-    for (const part of mark.children) part.style.removeProperty('animation');
+    for (const part of layers(mark).children) part.style.removeProperty('animation');
   }
   function play(mark) {
     if (reduce.matches || held.has(mark) || active.has(mark) || document.hidden) return;
     // Each of five special effects gets one of 50 slots. The other 45
     // draw from the ordinary shuffle, without consuming a turn on a special.
-    if (typeof window.A2Motion?.logo === 'function') {
+    if (faces.has(mark)) {
       const draw = Math.floor(Math.random() * 50);
       if (draw < 5) {
         try {
@@ -77,12 +109,13 @@
     const motion = next();
     active.set(mark, motion);
     const { stem, ms, extra } = motion;
+    const face = layers(mark);
     for (const role of extra) {
-      const trail = document.createElement('i');
+      const trail = faces.has(mark) ? face.children[role].cloneNode(true) : document.createElement('i');
       trail.className = 'p' + role + ' aux';
-      mark.append(trail);
+      face.append(trail);
     }
-    [...mark.children].forEach((part, i) => {
+    [...face.children].forEach((part, i) => {
       part.style.animation = stem + i + ' ' + ms + 'ms linear both';
     });
   }
@@ -95,14 +128,14 @@
   document.addEventListener('a2:release', ({ detail: mark }) => held.delete(mark));
   document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
   reduce.addEventListener('change', reset);
-  compact.addEventListener('change', reset);
+  compact.addEventListener('change', () => { reset(); marks.forEach(mount); });
   window.addEventListener('pagehide', () => { reset(); held.clear(); });
   window.addEventListener('pageshow', e => { if (e.persisted) play(marks[0]); });
   for (const mark of marks) {
     // All parts share one timeline. Only the first part signals completion.
     const onFinish = event => {
       const motion = active.get(mark);
-      if (motion?.stem && event.target === mark.firstElementChild && event.animationName === motion.stem + '0') {
+      if (motion?.stem && event.target === layers(mark).firstElementChild && event.animationName === motion.stem + '0') {
         stop(mark, event.type === 'animationend');
       }
     };
@@ -112,16 +145,18 @@
     link.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') play(mark); });
     link.addEventListener('focus', () => { if (link.matches(':focus-visible')) play(mark); });
   }
-  // Short crossfades bridge the font and its matching SVG outlines. Leave
-  // the original layers in place, including any completed half turns.
+  // Only particles and secondary objects need temporary surfaces.
   function special(mark, index) {
-    const board = document.createElement('span');
+    const face = faces.get(mark);
+    const back = document.createElement('span'), board = document.createElement('span');
+    back.className = 'sn-board sn-back';
     board.className = 'sn-board';
     const small = compact.matches;
-    const state = { board, request: 0 };
+    const state = { board, back, request: 0 };
     active.set(mark, state);
-    mark.append(board);
+    mark.append(back,board);
     mark.classList.add('sn-special');
+    let foreground = false;
     const cyan='#87d7ff',white='#fff9ed',gold='#ffc381',violet='#ad9aff';
     const {PI,sin,cos,exp,pow,abs,hypot,atan2}=Math,TAU=2*PI;
     const clamp=x=>Math.min(1,Math.max(0,x));
@@ -132,6 +167,7 @@
     const bell=(x,w)=>exp(-((x/w)**2));
     const seed=(j,k)=>{const r=sin(37.42*j+k*19.23)*5393.434;return r-Math.floor(r)};
     function logo(){
+      if (!foreground) { foreground=true; return face; }
       const icon=window.A2Motion.logo(small);board.appendChild(icon);
       return {icon,l:icon.querySelector('.wingL'),r:icon.querySelector('.wingR'),s:icon.querySelector('.spark')};
     }
@@ -139,7 +175,7 @@
       const a=logo();a.l.remove();a.r.remove();a.s.style.fill=color;return a;
     }
     function light(type,color){
-      const e=document.createElement('span');e.className='sn-'+type;e.style.color=color;board.appendChild(e);return e;
+      const e=document.createElement('span');e.className='sn-'+type;e.style.color=color;(foreground?board:back).appendChild(e);return e;
     }
     function dots(n,palette){
       return Array.from({length:n},(_,i)=>{
@@ -162,27 +198,49 @@
     }
     function center(e,d,alpha){pose(e,0,0,d,d,0,alpha)}
     function part(p,x=0,y=0,sx=1,sy=1,angle=0,opacity=1){
+      if(p===face.s && mark.classList.contains('star-turned')){x=-x;y=-y}
       p.setAttribute('transform','translate('+(500+1000*x)+' '+(500+1000*y)+') rotate('+(180*angle/PI)+') scale('+sx+' '+sy+') translate(-500 -500)');
       p.style.opacity=clamp(opacity);
     }
     function wings(a,dx,dy=0,angle=0,strength=1){
       part(a.l,-dx,-dy,1,1,-angle,strength);part(a.r,dx,dy,1,1,angle,strength);
     }
-    // Reuse the actual contours, measured in the mark's own coordinate system.
+    // Split the original straight lines and quadratic curves without rounding
+    // their corners. At zero distortion each subcurve exactly retraces the logo.
     function contour(path){
-      const len=path.getTotalLength(),n=88;
-      const pts=Array.from({length:n},(_,i)=>{
-        const p=path.getPointAtLength(len*i/n);
-        const x=p.x-500,y=p.y-500,rad=Math.max(hypot(x,y),.001),theta=atan2(y,x);
+      const tokens=path.getAttribute('d').match(/[MLHVQZ]|-?[\d.]+/g);
+      const pts=[];
+      function add(x,y){
+        x-=500;y-=500;
+        const rad=Math.max(hypot(x,y),.001),theta=atan2(y,x);
         const sx=abs(x/rad),sy=abs(y/rad);
         const edge=(a,b)=>pow(pow(sx/a,5)+pow(sy/b,5),-.2);
         const inner=small?edge(395,244):edge(393,240),outer=small?edge(470,310):edge(465,304);
-        return {x,y,rad,theta,depth:(rad-inner)/(outer-inner)-.5};
-      });
+        pts.push({x,y,rad,theta,depth:(rad-inner)/(outer-inner)-.5});
+      }
+      let i=1,ax=+tokens[i++],ay=+tokens[i++];
+      const firstX=ax,firstY=ay;
+      add(ax,ay);
+      while(i<tokens.length){
+        const cmd=/[A-Z]/.test(tokens[i])?tokens[i++]:'L';
+        let cx,cy;
+        if(cmd==='Q'){cx=+tokens[i++];cy=+tokens[i++]}
+        const bx=cmd==='Z'?firstX:cmd==='V'?ax:+tokens[i++];
+        const by=cmd==='Z'?firstY:cmd==='H'?ay:+tokens[i++];
+        if(cmd!=='Q'){cx=(ax+bx)/2;cy=(ay+by)/2}
+        const n=Math.max(1,Math.ceil(hypot(bx-ax,by-ay)/42));
+        for(let j=0;j<n;j++){
+          const t=j/n,u=1-t,v=(j+1)/n,w=1-v;
+          add(u*w*ax+(u*v+t*w)*cx+t*v*bx,u*w*ay+(u*v+t*w)*cy+t*v*by);
+          add(w*w*ax+2*w*v*cx+v*v*bx,w*w*ay+2*w*v*cy+v*v*by);
+        }
+        ax=bx;ay=by;
+      }
       return map=>{
         let d='M';
-        for(const p of pts){
-          const [x,y]=map(p);d+=(x+500).toFixed(1)+' '+(y+500).toFixed(1)+' ';
+        for(let j=0;j<pts.length;j++){
+          if(j===1)d+='Q';
+          const [x,y]=map(pts[j]);d+=(x+500).toFixed(3)+' '+(y+500).toFixed(3)+' ';
         }
         path.setAttribute('d',d+'Z');
       };
@@ -220,7 +278,7 @@
       const dust=dots(22,[cyan,white,violet]),a=logo(),maps=[contour(a.l),contour(a.r)];
       const source=star(gold),image=star(white);
       return t=>{
-        const p=windowed(t,.02,.4,.64,.985),u=ramp(t,.06,.94),travel=2*u-1,focus=bell(travel,.37);
+        const p=windowed(t,.02,.4,.64,.985),u=ramp(t,.06,.94),travel=2*u-1,focus=bell(travel,.37)*p;
         const theta=.69*PI*travel;
         maps.forEach(map=>map(({x,y,depth,theta:ang})=>{
           const r=525+depth*(47+12*cos(2*ang))+.8*travel*49*cos(ang);
@@ -283,7 +341,7 @@
         wings(a,.105*open,0,0,1-.16*open);
         part(a.s,-x,-y,main,main,.075*open,dimA);
         pose(b.icon,x,y,comp,comp,-.105*open,open*dimB);
-        b.icon.style.zIndex=front>0?'2':'0';a.icon.style.zIndex='1';
+        board.style.zIndex=front>0?'2':'0';
         pose(orbit,0,0,.76*open,.145*open,incline,.29*open*(1-.62*eclipse));
         pose(blue,-x,-y,.95,.95,0,.58*open*dimA);
         pose(amber,x,y,.72,.72,0,.48*open*dimB);
@@ -320,17 +378,12 @@
     const effects=[nova,lens,blackHole,binary,collision],durations=[3100,3350,3500,3700,3850];
 
     const render = effects[index](), duration = durations[index];
-    let startTime, blend;
+    let startTime;
     function loop(now) {
       if (active.get(mark) !== state) return;
       if (startTime === undefined) startTime = now;
       const t = (now - startTime) / duration;
       if (t >= 1) { stop(mark); return; }
-      const mix = windowed(t, 0, .04, .95, 1);
-      if (mix !== blend) {
-        blend = mix;
-        mark.style.setProperty('--sn-blend', String(mix));
-      }
       try {
         render(t);
         state.request = requestAnimationFrame(loop);
@@ -338,9 +391,8 @@
         stop(mark);
       }
     }
+    render(0);
     state.request = requestAnimationFrame(loop);
   }
-  function start() { play(marks[0]); }
-  if (document.fonts) document.fonts.load('200px NakanoA2').then(start, start);
-  else start();
+  play(marks[0]);
 })();

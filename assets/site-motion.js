@@ -35,10 +35,13 @@ function smooth(x,a=0,b=1){x=part(x,a,b);return x*x*(3-2*x)}
 function sine(x){return Math.sin(Math.PI*x)}
 function mixed(a,b,u){return a+(b-a)*u}
 function xy(host,el){
- const a=host.getBoundingClientRect(),b=el.getBoundingClientRect();return [b.left-a.left+b.width/2,b.top-a.top+b.height/2,b.width]
+ const a=host.getBoundingClientRect(),b=el.getBoundingClientRect();
+ // Rotation changes the bounding box, not the scale of a star in flight.
+ const width=el.classList.contains('motionStar')?parseFloat(el.style.width):b.width;
+ return [b.left-a.left+b.width/2,b.top-a.top+b.height/2,width||b.width]
 }
 function singleStar(ctx){
- const star=ctx.logo();star.querySelector('.wingL').remove();star.querySelector('.wingR').remove();return star
+ const star=ctx.logo(mobile.matches);star.querySelector('.wingL').remove();star.querySelector('.wingR').remove();return star
 }
 function arcTrail(host,ctx){
  const tail=Array.from({length:36},()=>{let el=document.createElement('span');el.className='streak';host.append(el);el.hidden=true;return el});
@@ -60,7 +63,8 @@ function arcTrail(host,ctx){
 function catchStar(el,dir){
  if(!el.animate)return;
  el.getAnimations().forEach(a=>a.cancel());
- const tr=(x,y)=>'scale('+x+','+y+') translateY('+dir*(1-y)*17+'%)';
+ const pivot=el.classList.contains('a2-address')?dir:0;
+ const tr=(x,y)=>'scale('+x+','+y+') translateY('+pivot*(1-y)*17+'%)';
  el.animate([{transform:tr(1,1)},{transform:tr(1.25,.68),offset:.15},{transform:tr(.89,1.16),offset:.38},{transform:tr(1.065,.93),offset:.63},{transform:tr(.98,1.035),offset:.8},{transform:tr(1,1)}],{duration:545,easing:'ease-out'})
 }
 
@@ -124,6 +128,9 @@ function registerBrand(head,foot){
  function endSky(){
    if(!hero)return;
    clock.halt();hero.remove();hero=null;
+   for(const p of head.querySelectorAll('.sn-face path')){
+     p.removeAttribute('transform');p.style.removeProperty('filter');
+   }
    head.classList.remove('a2-swapping');
    release(head);
  }
@@ -180,12 +187,18 @@ function registerBrand(head,foot){
    if(silent()||below||flight)return;
    endSky();
    hold(head);
-   const logo=ctx.logo(mobile.matches),[l,r,s]=logo.children,other=s.cloneNode(true);
-   other.setAttribute('fill','#ffd6a0');other.setAttribute('opacity','0');logo.append(other);
+   const face=head.querySelector('.sn-face');
+   const logo=ctx.logo(mobile.matches);
+   const [l,r,s]=face?face.querySelectorAll('path'):logo.children;
+   const flipped=head.classList.contains('star-turned')&&face?-1:1;
+   const companion=face?logo.querySelector('.spark'):s.cloneNode(true);
+   companion.setAttribute('fill','#ffd6a0');companion.setAttribute('opacity','0');
+   if(face)logo.replaceChildren(companion);else logo.append(companion);
    const halo=document.createElement('span');halo.className='a2-halo';
    hero=document.createElement('span');hero.className='a2-cloud';hero.append(halo,logo);
-   head.classList.add('a2-swapping');head.append(hero);
- const warp=(target,x,y,sx,sy,angle)=>target.setAttribute('transform','translate('+(500+x)+' '+(500+y)+') rotate('+angle+') scale('+sx+' '+sy+') translate(-500 -500)');
+   if(!face)head.classList.add('a2-swapping');
+   head.append(hero);
+   const warp=(target,x,y,sx,sy,angle)=>target.setAttribute('transform','translate('+(500+x)+' '+(500+y)+') rotate('+angle+') scale('+sx+' '+sy+') translate(-500 -500)');
 
    const dir=v?1:-1;
    clock.run(3680,t=>{
@@ -197,9 +210,9 @@ function registerBrand(head,foot){
      const deform=pull+.21*k-recoil;
      const shock=Math.exp(-(((t-.855)/.039)**2));
      const size=1-.33*k+.14*shock,otherSize=.47*k;
-     warp(s,-dx*.34,-dy*.36,size,size*(1-.25*pull),-dir*19*k*Math.cos(a));
-     warp(other,dx*.66,dy*.64,otherSize,otherSize,dir*360*smooth(t,.08,.86));
-     other.setAttribute('opacity',smooth(t,.09,.25)*(1-smooth(t,.735,.86)));
+     warp(s,-dx*.34*flipped,-dy*.36*flipped,size,size*(1-.25*pull),-dir*19*k*Math.cos(a));
+     warp(companion,dx*.66,dy*.64,otherSize,otherSize,dir*360*smooth(t,.08,.86));
+     companion.setAttribute('opacity',smooth(t,.09,.25)*(1-smooth(t,.735,.86)));
      for(const [i,p] of [l,r].entries()){
        const sign=i?1:-1;warp(p,sign*(162*deform+56*shock),sign*42*k*Math.sin(2*a),1+.125*deform,1-.23*deform+.11*shock,sign*14*deform*Math.sin(a));
      }
@@ -287,7 +300,7 @@ function contactMotion(dialog){
 }
 
 function lostMotion(button){
- const clock=pilotClock(),m=ctx.logo(),spark=m.querySelector('.spark');
+ const clock=pilotClock(),m=ctx.logo(mobile.matches),spark=m.querySelector('.spark');
  button.querySelector('.lostO').replaceChildren(m);
  button.setAttribute('aria-label',document.documentElement.lang==='ja'?'404　星の動きを再生':'404 · Replay the returning star');
  let air;
